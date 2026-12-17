@@ -8,6 +8,7 @@ on:
       - 'feature*'
       - 'hotfix*'
       - 'fix*'
+      - 'staging'
     # execute only when changes detected on files or java sub-projects contents
     # becarefull, path filters are not evaluated on tags
     paths:
@@ -37,20 +38,6 @@ on:
     - 'pom.xml'
     - 'implementation-line/**'
     - 'systems-line/**'
-
-  pull_request_target:
-    # when a pull request merges, the pull request is automatically closed (so check the merged state)
-    types: [closed]
-    # execution when feature's artifacts (e.g implementation doc, java source code) were reviewed
-    branches:
-      - 'feature*'
-      - 'hotfix*'
-      - 'fix*'
-    # execute only when reviewed files or java sub-projects
-    paths:
-      - 'pom.xml'
-      - 'implementation-line/**'
-      - 'systems-line/**'
 
 # The commit stage workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -205,20 +192,15 @@ jobs:
   publish_tagged_version_to_snapshot_remote_repository:
     name: Tagged snapshot version publishing
     # By default, don't publish snapshot version on other repository than the local developer workstation's maven repository
-    # The Pull Request (PR) of development revision was approved and merged, but maybe work is not finished
 
     # Publish TAGGED snapshot version (parent pom.xml and sub-projects available for other features' developers) on remote repository
       # it's a development version publishable as 'snapshot'
-      # only when approved, merged and tagged as 'reviewed' (e.g by reviewer)
-      # or only when a reviewed tag is pushed only on the branch (e.g after a review already executed after closed PR)
-      # or only when a alpha tag is pushed only on the branch (e.g when feature developer or reviewer indicate that work is finished)
+      # only when a reviewed tag is pushed (e.g by reviewer after a review)
+      # or only when a alpha tag is pushed (e.g when feature developer or reviewer indicate that work is finished)
     if: ${{ success()
           && needs.define_project_release_name.outputs.is_snapshot == 'true'
-          && (
-             (github.event.pull_request.merged == true && github.event.pull_request.reviewDecision == 'approved')
-             ||
-             ( github.event_name == 'push' && github.ref_type == 'tag' && ( contains(github.ref_name, 'reviewed') || contains(github.ref_name, 'alpha') ))
-             )
+          && github.event_name == 'push' && github.ref_type == 'tag'
+          && ( contains(github.ref_name, 'reviewed') || contains(github.ref_name, 'alpha') )
           }}
     needs: [define_project_release_name, binary_build]
     uses: ./.github/workflows/publish-java-packages-version-to-repository.yml

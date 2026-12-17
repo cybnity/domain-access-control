@@ -4,6 +4,7 @@ import org.cybnity.accesscontrol.ciam.domain.infrastructure.impl.CIAMWriteModelC
 import org.cybnity.accesscontrol.domain.infrastructure.impl.ACWriteModelConfigurationVariable;
 import org.cybnity.accesscontrol.domain.infrastructure.impl.TenantsStore;
 import org.cybnity.accesscontrol.iam.domain.infrastructure.impl.IAMWriteModelConfigurationVariable;
+import org.cybnity.application.accesscontrol.adapter.impl.keycloak.admin.AdminConfigurationVariable;
 import org.cybnity.application.accesscontrol.translator.ui.api.AccessControlDomainModel;
 import org.cybnity.framework.IContext;
 import org.cybnity.framework.UnoperationalStateException;
@@ -37,7 +38,37 @@ public class CustomContextualizedTest extends InfrastructureContextualizedTest {
     /**
      * Default Keycloak MASTER real name.
      */
-    static protected String KEYCLOAK_REALM_MASTER_NAME = "cybnnity";
+    static protected String KEYCLOAK_REALM_MASTER_NAME = "cybnity";
+
+    /**
+     * Default Keycloak MASTER user real name.
+     */
+    static protected String KEYCLOAK_REALM_MASTER_USERNAME = "admin";
+
+    /**
+     * Default Keycloak MASTER client id.
+     */
+    static protected String KEYCLOAK_REALM_MASTER_CLIENTID = "admin-cli";
+
+    /**
+     * Default Keycloak configuration path file.
+     */
+    static protected String KEYCLOAK_DEFAULT_CONFIGURATION_FILE_PATH = "target/test-classes/ac-adapter-keycloak-config.properties";
+
+    /**
+     * Default Keycloak MASTER grant type.
+     */
+    static protected String KEYCLOAK_REALM_MASTER_GRANT_TYPE = "password";
+
+    /**
+     * Default Keycloak MASTER password.
+     */
+    static protected String KEYCLOAK_REALM_MASTER_PASSWORD = "admin";
+
+    /**
+     * Default Keycloak server url.
+     */
+    static protected String KEYCLOAK_SERVER_URL = "https://localhost";
 
     /**
      * Default duration in seconds of each Access Control object snapshot version stored in Redis.
@@ -88,10 +119,22 @@ public class CustomContextualizedTest extends InfrastructureContextualizedTest {
         if (environmentVariables != null) {
             // Define environment variables regarding adapter initialization
             environmentVariables.set(org.cybnity.application.accesscontrol.adapter.impl.keycloak.admin.AdminConfigurationVariable.REALM_MASTER_NAME.getName(), KEYCLOAK_REALM_MASTER_NAME);
+            environmentVariables.set(org.cybnity.application.accesscontrol.adapter.impl.keycloak.admin.AdminConfigurationVariable.REALM_MASTER_USERNAME.getName(), KEYCLOAK_REALM_MASTER_USERNAME);
+            environmentVariables.set(org.cybnity.application.accesscontrol.adapter.impl.keycloak.admin.AdminConfigurationVariable.REALM_MASTER_CLIENTID.getName(), KEYCLOAK_REALM_MASTER_CLIENTID);
+            environmentVariables.set(AdminConfigurationVariable.KEYCLOAK_DEFAULT_CONFIGURATION_FILE_PATH.getName(), KEYCLOAK_DEFAULT_CONFIGURATION_FILE_PATH);
+            environmentVariables.set(AdminConfigurationVariable.REALM_MASTER_GRANT_TYPE.getName(), KEYCLOAK_REALM_MASTER_GRANT_TYPE);
+            environmentVariables.set(AdminConfigurationVariable.REALM_MASTER_PASSWORD.getName(), KEYCLOAK_REALM_MASTER_PASSWORD);
+            environmentVariables.set(AdminConfigurationVariable.KEYCLOAK_SERVER_URL.getName(), KEYCLOAK_SERVER_URL);
         }
         if (context != null) {
             // Set configuration resources required by Keycloak adapter
             context.addResource(KEYCLOAK_REALM_MASTER_NAME, org.cybnity.application.accesscontrol.adapter.impl.keycloak.admin.AdminConfigurationVariable.REALM_MASTER_NAME.getName(), false);
+            context.addResource(KEYCLOAK_REALM_MASTER_USERNAME, org.cybnity.application.accesscontrol.adapter.impl.keycloak.admin.AdminConfigurationVariable.REALM_MASTER_USERNAME.getName(), false);
+            context.addResource(KEYCLOAK_REALM_MASTER_CLIENTID, org.cybnity.application.accesscontrol.adapter.impl.keycloak.admin.AdminConfigurationVariable.REALM_MASTER_CLIENTID.getName(), false);
+            context.addResource(KEYCLOAK_DEFAULT_CONFIGURATION_FILE_PATH, org.cybnity.application.accesscontrol.adapter.impl.keycloak.admin.AdminConfigurationVariable.KEYCLOAK_DEFAULT_CONFIGURATION_FILE_PATH.getName(), false);
+            context.addResource(KEYCLOAK_REALM_MASTER_GRANT_TYPE, org.cybnity.application.accesscontrol.adapter.impl.keycloak.admin.AdminConfigurationVariable.REALM_MASTER_GRANT_TYPE.getName(), false);
+            context.addResource(KEYCLOAK_REALM_MASTER_PASSWORD, AdminConfigurationVariable.REALM_MASTER_PASSWORD.getName(), false);
+            context.addResource(KEYCLOAK_SERVER_URL, AdminConfigurationVariable.KEYCLOAK_SERVER_URL.getName(), false);
         }
     }
 

@@ -6,19 +6,11 @@ on:
     branches:
       - 'staging*'
     paths:
+      - '**'
       - '.github/workflows/software-project-aat.yml'
       - '.github/workflows/check-project-technical-quality.yml'
       - '.github/workflows/check-project-integration-quality.yml'
       - '!**/*.md'
-  pull_request_target:
-    # when a pull request merges, the pull request is automatically closed (so check the merged state)
-    types: [closed]
-    branches:
-      - 'staging*'
-    paths:
-      - '**'
-      - '!.git/**'
-      - '.github/workflows/**'
 
 # The commit stage workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
