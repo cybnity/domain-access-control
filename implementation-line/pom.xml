@@ -15,7 +15,7 @@
 	<properties>
 		<!-- CYBNITY Foundation dependencies link-->
 		<!-- staging-latest-SNAPSHOT feature-237-SNAPSHOT -->
-		<foundation.compatibility.version>feature-237-SNAPSHOT</foundation.compatibility.version>
+		<foundation.compatibility.version>staging-latest-SNAPSHOT</foundation.compatibility.version>
 		<!-- Standard Trusted Execution Environment (TEE) of java runtime container template -->
 		<docker.java.tee.image.name>cybnity/jre-tee</docker.java.tee.image.name>
 		<!-- NodeJS container template (Bullseye or buster based on Debian)-->
@@ -138,6 +138,15 @@
 				<activeByDefault>true</activeByDefault>
 			</activation>
 			<properties>
+				<!-- Configuration elements relative to specificity of the environment targeted by the test execution (EXECUTION CONTEXT) -->
+				<testplan.env.keycloak.server.url>https://localhost</testplan.env.keycloak.server.url>
+				<testplan.env.keycloak.realm.master.name>master</testplan.env.keycloak.realm.master.name>
+				<testplan.env.keycloak.realm.master.username>admin</testplan.env.keycloak.realm.master.username>
+				<testplan.env.keycloak.realm.master.password>admin</testplan.env.keycloak.realm.master.password>
+				<testplan.env.keycloak.realm.master.clientid>admin-cli</testplan.env.keycloak.realm.master.clientid>
+				<testplan.env.keycloak.realm.master.grant.type>password</testplan.env.keycloak.realm.master.grant.type>
+				<testplan.env.keycloak.adapter.config.file.path>target/test-classes/ac-adapter-keycloak-config.properties</testplan.env.keycloak.adapter.config.file.path>
+
 				<!-- Default activate or deactivate the build of docker image -->
 				<docker.skip.build>false</docker.skip.build>
 				<docker.skip.tag>false</docker.skip.tag>
