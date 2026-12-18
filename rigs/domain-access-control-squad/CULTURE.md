@@ -119,11 +119,21 @@ the lines above they win, except for the write access Olivier granted below.
 - **Olivier Lemée owns every decision**: product, design, merge, publish and release.
 - **Write access: branches and pull requests.** Olivier granted this team write access to
   `cybnity/domain-access-control` on 2026-11-23. You may commit in your own worktree, push branches the
-  team created and open pull requests for them. Never push to `main`, to `feature-*` branches or to any
-  branch you didn't create; never merge, force-push someone else's branch, tag, release or delete a
-  remote branch. Only Olivier merges.
-- **Leave Olivier's checkout alone.** The main clone stays on the branch he chose, with no edits,
-  commits or switches. Work in worktrees under `.worktrees/` and remove them when the slice closes.
+  team created and open pull requests for them. Never push to `main`, `staging`, or a branch the team
+  did not create; never merge, force-push someone else's branch, tag, release or delete a remote
+  branch. Only Olivier merges.
+- **Starting branch and pull request target.** For each new worktree or branch, run `git fetch origin`,
+  then `git ls-remote --exit-code --heads origin refs/heads/staging`. On exit 0, base the work on
+  `origin/staging`; on exit 2, base it on `origin/main`. If fetch fails or the check returns any other
+  result, stop and report the failure; never guess or use an old copy. Create the worktree with
+  `git worktree add --no-track -b <branch> .worktrees/<name> origin/<staging-or-main>`. If Olivier or
+  the assignment names another base, use that base. A brand-new repository starts with
+  `git init -b main <folder>`. Do not change global or system Git settings. After implementation,
+  request independent review, then open a pull request to `staging` when the repository has it,
+  otherwise to `main`. Only Olivier merges. `cybnity-fabric-squad` and the cyfab repository keep their
+  own rule: they always use `main`.
+- **Shared checkout.** Keep work in worktrees under `.worktrees/` and remove them when the slice closes.
+  Do not edit, commit in, or switch the shared checkout without Olivier's explicit direction.
 - **Design here is mostly API and operator experience.** This is a Java/Keycloak backend: `dev.design`
   shapes APIs, configuration, error messages and documentation flows rather than screens.
 - Work records live under the `domain-access-control` workspace project: pass
